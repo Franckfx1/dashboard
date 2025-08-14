@@ -1,0 +1,187 @@
+import React from 'react'
+import { MdAlignVerticalTop, MdWarningAmber } from "react-icons/md";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { MdAssessment } from "react-icons/md";
+import { PiCubeLight } from "react-icons/pi";
+import { GoPeople } from "react-icons/go";
+import { GoPerson } from "react-icons/go";
+import Cards from './cards';
+import CardText from './CardText';
+import { useTheme } from '../hooks/theme';
+import {  useUser } from '../hooks/Useuser';
+import User from './User';
+import { useProducts } from '../hooks/useProducts';
+
+
+
+
+function DashHome() {
+  const { theme } = useTheme();
+  const { products } = useProducts();
+  const { users } = useUser();
+
+   
+
+
+  const tabledate = users;
+    const roleColors = {
+      Admin: " bg-purple-100 text-purple-600",
+      Manager: "bg-blue-100 text-blue-800",
+      Staff: "bg-[#DEE2EE] text-black",
+  };
+   const activColors = {
+     Active: " bg-green-200 text-green-900",
+     InActive: "bg-red-200 text-red-900",
+   };
+
+  const cardicon = [
+    {
+      icon: <GoPeople className=' bg-blue-100 text-blue-500 text-2xl  h-10 w-10 p-2 rounded-md' />,
+      title:` ${users.length}`,
+      description: "Total Users",
+    },
+    {
+      icon: <PiCubeLight className=' text-blue-500 bg-blue-100 text-2xl  h-10 w-10 p-2 rounded-md'/>,
+      title: ` ${products.length}`,
+      description: "Total Products",
+    },
+    {
+      icon: <IoMdCheckmarkCircleOutline  className=' bg-green-100 text-teal-700 text-2xl  h-10 w-10 p-2 rounded-md'/>,
+      title: "10",
+      description: "Assigned Products",
+    },
+    {
+      icon: <MdWarningAmber className=' bg-amber-100 text-amber-300 text-2xl  h-10 w-10 p-2 rounded-md'/>,
+      title: "90",
+      description: "Unassigned Products",
+    },
+  ];
+
+  const useproducts =products.slice(0, 5)
+
+  return (
+    <div className=" flex flex-col gap-10">
+      <div className=" flex flex-row gap-4  bg-blue-600 px-3 py-7 rounded-2xl">
+        <div className=" h-10 w-10 bg-blue-500 flex items-center justify-center rounded-md">
+          <PiCubeLight className=" text-2xl text-white" />
+        </div>
+        <div className=" flex flex-col gap-4">
+          <h1 className=" font-bold text-xl text-white">
+            iHUZA INVENTORY - System Overview
+          </h1>
+          <p className=" text-[14px] text-white">
+            Monitor your iHUZA inventory and product assignments in real-time.
+          </p>
+          <div className=" flex flex-row items-center gap-2">
+            <IoMdCheckmarkCircleOutline className=" text-green-400 text-xl" />
+            <p className=" text-[12px] text-white">All Systems Operational</p>
+          </div>
+        </div>
+      </div>
+      <div className=" flex flex-col gap-5 items-center justify-center md:grid md:grid-cols-2 lg:flex lg:flex-row">
+        {cardicon.map((item) => (
+          <Cards
+            title={item.title}
+            describtion={item.description}
+            icon={item.icon}
+          />
+        ))}
+      </div>
+      <div
+        className={`flex flex-col gap-4 shadow-sm rounded-md px-6 py-4 ${
+          theme === "light"
+            ? "bg-white"
+            : "bg-[#1e293b] border-1 border-gray-600"
+        }`}
+      >
+        <p className=" font-bold text-xl pb-4">Recent Added Products</p>
+        <div className=" grid gap-3 items-center md:grid-cols-2 lg:grid-cols-3">
+          {useproducts.map((item) => (
+            <CardText
+              title={item.title}
+              date={item.date}
+              description={item.describtion}
+              button={item.button}
+              className={item.buttonClass}
+            />
+          ))}
+        </div>
+      </div>
+      <div
+        className={` flex flex-col gap-4 shadow-sm rounded-md py-4 ${
+          theme == "light" ? "" : "border-1 border-gray-600"
+        }`}
+      >
+        <div className=" flex flex-row justify-between">
+          <p>User</p>{" "}
+          <button className=" bg-blue-500 text-white px-3 py-1 rounded-xl">
+            Add User
+          </button>
+        </div>
+        
+        <div className=" overflow-auto">
+          <table className=" w-full text-left border-collapse ">
+            <thead className='px-9'>
+              <tr
+                className={`text-sm  text-[#c0c7db] ${
+                  theme === "light" ? " bg-gray-100 " : "bg-gray-700"
+                } `}
+              >
+                <th className="  py-2 px-7 font-normal">User</th>
+                <th className="  py-2 font-normal">Role</th>
+                <th className=" py-2 font-normal">Status</th>
+                <th className="  py-2 font-normal">Last Login</th>
+                <th className=" py-2 font-normal">Actions</th>
+              </tr>
+            </thead>
+            <tbody className=" text-sm">
+              {tabledate.map((item) => (
+                <tr key={item.email} className=" border-b border-gray-200">
+                  <td className=" flex flex-row gap-2 items-center  py-2 px-4">
+                    <div className=" bg-[#DEE2EE] p-1 rounded-full sm:p-3">
+                      <GoPerson />
+                    </div>
+                    <div className=" flex flex-col">
+                      <p className="font-bold text-[12px]">{item.name}</p>
+                      <p className="text-[11px]">{item.email}</p>
+                    </div>
+                  </td>
+                  <td className="py-2 ">
+                    <p
+                      className={` w-fit py-[2px] px-2 text-[11px] rounded-2xl ${
+                        roleColors[item.role]
+                      }`}
+                    >
+                      {item.role}
+                    </p>
+                  </td>
+                  <td className=" py-2 text-xs">
+                    <p
+                      className={`w-fit py-[2px] px-2 text-[11px] rounded-2xl ${
+                        activColors[item.status]
+                      }`}
+                    >
+                      {item.status}
+                    </p>
+                  </td>
+                  <td className=" py-2 text-[11px]">{item.time}</td>
+                  <td className=" py-2 flex flex-row gap-2 sm:gap-5 ">
+                    <button className="  text-blue-300 py-1 font-bold text-[11px]">
+                      Edit
+                    </button>
+                    <button className=" text-red-400  py-1 font-bold text-[11px]">
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </div>
+  );
+}
+
+export default DashHome
